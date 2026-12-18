@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Playwright Automations &mdash; Config</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>Playwright Automations</h1>
+      <p class="muted">
+        Paste a config using the same shape as <code>playwright.config.json</code> from the original skill. Since a browser extension has no
+        process environment, put credentials directly in <code>auth.testEmail</code> / <code>auth.testPassword</code> and
+        <code>api.login.email</code> / <code>api.login.password</code> instead of <code>emailEnv</code> / <code>passwordEnv</code>.
+      </p>
+      <p class="muted">
+        Screenshots are captured once per requested view (<code>captureViews: ["desktop", "mobile"]</code>, with per-group and per-route
+        <code>views</code> overrides). Output is saved under <code>Downloads/playwright-automations/&lt;timestamp&gt;/</code>.
+      </p>
+      <p class="warn">
+        &#9888; Credentials are kept in <code>chrome.storage.session</code> (cleared when the browser restarts); the rest of the config
+        lives in <code>chrome.storage.local</code>. Only use disposable test accounts on staging/dev environments.
+      </p>
+
+      <textarea id="configText" spellcheck="false"></textarea>
+
+      <div class="row">
+        <button id="loadExample">Load example config</button>
+        <button id="save" class="primary">Save config</button>
+        <button id="exportConfig">Export config</button>
+        <button id="importConfig">Import config</button>
+        <button id="clearSecrets">Clear saved credentials</button>
+        <input id="importFile" type="file" accept="application/json,.json" hidden />
+        <span id="msg"></span>
+      </div>
+
+      <h2>Log</h2>
+      <pre id="log"></pre>
+    </div>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

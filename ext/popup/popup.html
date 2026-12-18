@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Playwright Automations</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Playwright Automations</h1>
+      <span id="status" class="badge idle">idle</span>
+    </header>
+
+    <div class="actions">
+      <button id="runScreenshots" data-action="runScreenshots">&#x1F4F8; Screenshot gallery</button>
+      <button id="runApiCrud" data-action="runApiCrud">&#x1F50C; API CRUD test</button>
+      <button id="runVideo" data-action="runVideo">&#x1F3A5; Session video (experimental)</button>
+      <button id="crawlTab">&#x1F578; Crawl this tab into config</button>
+      <button id="cancelRun" class="danger" hidden>&#x25A0; Cancel run</button>
+    </div>
+
+    <div id="progress" class="progress" hidden>
+      <div class="track"><div id="progressFill" class="fill"></div></div>
+      <span id="progressLabel" class="progress-label"></span>
+    </div>
+
+    <pre id="log"></pre>
+
+    <footer>
+      <button id="openOptions">Edit config</button>
+      <span class="hint">Output is saved under Downloads/playwright-automations/.</span>
+    </footer>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

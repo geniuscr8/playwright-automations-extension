@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Playwright Automations - Web Extension",
+  "version": "1.1.0",
+  "minimum_chrome_version": "116",
+  "description": "Config-driven full-page screenshot galleries, tab-session video recording, and API CRUD smoke tests.",
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Playwright Automations",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_page": "options/options.html",
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": ["storage", "downloads", "scripting", "offscreen", "debugger"],
+  "optional_permissions": ["tabCapture", "notifications"],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "commands": {
+    "run-screenshots": {
+      "suggested_key": { "default": "Alt+Shift+S" },
+      "description": "Run the screenshot gallery"
+    },
+    "cancel-run": {
+      "suggested_key": { "default": "Alt+Shift+X" },
+      "description": "Cancel the current run"
+    }
+  }
+}

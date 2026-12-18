@@ -1,0 +1,103 @@
+{
+  "$schema": "./config.schema.json",
+  "projectName": "My Web App",
+  "baseUrl": "http://localhost:3000",
+  "outputDir": "playwright-automations",
+  "timestampOutput": true,
+  "imageType": "jpeg",
+  "imageQuality": 92,
+  "pageDelayMs": 600,
+  "scrollPauseMs": 120,
+  "scrollPage": true,
+  "navTimeoutMs": 60000,
+  "captureViews": ["desktop", "mobile"],
+  "views": {
+    "desktop": { "width": 1440, "height": 900 },
+    "mobile": { "width": 390, "height": 844, "mobile": true, "deviceScaleFactor": 2, "touch": true }
+  },
+  "groups": {
+    "public": {
+      "routes": [
+        { "path": "/", "name": "01-home", "label": "Homepage" },
+        { "path": "/about", "name": "02-about", "label": "About" },
+        { "path": "/products", "name": "03-products", "label": "Products" },
+        {
+          "path": "/products/detail",
+          "name": "04-product-detail",
+          "label": "Product Detail (dynamic)",
+          "discoverFrom": "/products",
+          "linkSelector": "a[href*=\"/products/\"]",
+          "limit": 1
+        },
+        { "path": "/login", "name": "05-login", "label": "Login", "captureBeforeLogin": true },
+        { "path": "/register", "name": "06-register", "label": "Register", "captureBeforeLogin": true, "views": ["desktop"] }
+      ]
+    },
+    "admin": {
+      "views": ["desktop"],
+      "auth": {
+        "loginPath": "/admin/login",
+        "successUrlContains": "/admin",
+        "testEmail": "admin@example.com",
+        "testPassword": "change-me",
+        "autoRegister": false,
+        "selectors": {
+          "email": ["#admin-email"],
+          "password": ["#admin-password"]
+        }
+      },
+      "routes": [
+        { "path": "/admin/login", "name": "00-admin-login", "label": "Admin Login", "captureBeforeLogin": true },
+        { "path": "/admin/dashboard", "name": "21-admin-dashboard", "label": "Admin Dashboard" },
+        { "path": "/admin/products", "name": "22-admin-products", "label": "Admin Products" }
+      ]
+    },
+    "user": {
+      "auth": {
+        "loginPath": "/login",
+        "registerPath": "/register",
+        "successUrlContains": "/account",
+        "testEmail": "user@example.com",
+        "testPassword": "change-me",
+        "testUserName": "Test Customer",
+        "autoRegister": true
+      },
+      "routes": [
+        { "path": "/account", "name": "u2-account-dashboard", "label": "Account Dashboard" },
+        { "path": "/cart", "name": "u3-cart", "label": "Cart" },
+        { "path": "/checkout", "name": "u4-checkout", "label": "Checkout" }
+      ]
+    }
+  },
+  "api": {
+    "title": "Admin API CRUD Test",
+    "basePath": "/api/v1",
+    "allowMutation": false,
+    "requestTimeoutMs": 15000,
+    "retries": 1,
+    "login": {
+      "path": "/login",
+      "email": "admin@example.com",
+      "password": "change-me",
+      "tokenField": "token"
+    },
+    "logoutPath": "/logout",
+    "checkAfterLogoutPath": "/admin/dashboard",
+    "checks": [{ "name": "GET dashboard", "path": "/admin/dashboard", "expectStatus": [200] }],
+    "resources": [
+      {
+        "name": "categories",
+        "path": "/admin/categories",
+        "expectListArray": true,
+        "payload": { "name": "Test Cat {{ts}}", "slug": "test-cat-{{ts}}", "is_active": true },
+        "updatePayload": { "name": "Updated Cat {{ts}}" },
+        "cleanup": true
+      }
+    ]
+  },
+  "video": {
+    "only": ["public"],
+    "countdownMs": 3000,
+    "audio": false
+  }
+}
