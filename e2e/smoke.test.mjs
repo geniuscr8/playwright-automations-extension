@@ -103,13 +103,14 @@ test('API CRUD smoke test runs end-to-end in Chrome', { timeout: 120000 }, async
     assert.match(log, /\[PASS\] Login/);
     assert.match(log, /\[PASS\] POST \/products/);
     assert.match(log, /\[PASS\] GET \/products/);
-    assert.match(log, /\[PASS\] PUT \/products\/1/);
-    assert.match(log, /\[PASS\] DELETE \/products\/1/);
+    assert.match(log, /\[PASS\] PUT \/products\/\{id\}/);
+    assert.match(log, /\[PASS\] DELETE \/products\/\{id\}/);
     assert.match(log, /\[PASS\] GET health/);
     assert.match(log, /Reports saved/);
 
     assert.ok(requests.includes('POST /api/v1/login'));
     assert.ok(requests.includes('GET /api/v1/products'));
+    assert.ok(requests.includes('PUT /api/v1/products/1'));
     assert.ok(requests.includes('DELETE /api/v1/products/1'));
   } finally {
     await browser.close();
